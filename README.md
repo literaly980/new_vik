@@ -1,104 +1,63 @@
-# ПП Тренажер - Улучшенная версия
+# PP Trainer v2.0 -- Consolidated Edition
 
-Программа для исследования характеристик реакции пользователя ПК на сигналы, формируемые на экране дисплея.
+Professional psychological reaction testing trainer built with Python/Tkinter.
 
-## Основные улучшения
+## Overview
 
-### 1. Модульная архитектура
-- Разделение на независимые модули для каждой работы
-- Легкость добавления новых экспериментов
-- Чистый и понятный код
+PP Trainer tests three core human-computer interaction laws through interactive experiments:
 
-### 2. Современный интерфейс
-- Интуитивно понятное меню
-- Цветовое кодирование модулей
-- Визуальная обратная связь
+| Module | Description | Formula |
+|--------|------------|---------|
+| **Reaction Test** | Measures simple and complex reaction times | `T0 = a + b * I` |
+| **Fitts' Law** | Tests distance/size effect on pointing time | `t = a + b * log2(S/D+1)` |
+| **Hick's Law** | Tests choice count effect on decision time | `t = a + b * log2(n+1)` |
 
-### 3. Расширенная функциональность
-
-#### Работа №1: Простая и сложная реакция
-- Два режима: простая реакция (ПСР) и сложная реакция (выбор)
-- Измерение латентного периода реакции
-- Подсчет точности ответов
-- Формулы: T₀ = a + b × I
-
-#### Работа №2: Закон Фитса
-- Тестирование зависимости времени от расстояния и размера объекта
-- Случайное расположение целей
-- Сравнение с теоретическими значениями
-- Формула: t = a + b × log₂(S/D + 1)
-
-#### Работа №3: Закон Хика
-- Исследование влияния количества вариантов на время выбора
-- Переменное количество альтернатив (2, 4, 6, 8)
-- Подсчет правильных ответов
-- Формула: t = a + b × log₂(n + 1)
-
-### 4. Сохранение и анализ результатов
-- Автоматическое сохранение всех результатов в JSON
-- Просмотр истории экспериментов
-- Экспорт в Excel для дальнейшего анализа
-- Построение графиков (требует matplotlib)
-
-## Установка
-
-1. Убедитесь, что установлен Python 3.7+
-2. Установите зависимости:
-```bash
-pip install -r requirements.txt
-```
-
-## Запуск
+## Running
 
 ```bash
-python main.py
+python pp_trainer.py
 ```
 
-## Структура проекта
+The consolidated file `pp_trainer.py` contains all modules in a single file -- no separate imports needed.
 
+### Requirements
+
+- Python 3.8+
+- tkinter (bundled with most Python installations)
+- openpyxl (optional, for Excel export)
+
+```bash
+pip install openpyxl
 ```
-├── main.py                 # Главное окно приложения
-├── module_reaction.py      # Модуль простой/сложной реакции
-├── module_fitts.py         # Модуль закона Фитса
-├── module_hick.py          # Модуль закона Хика
-├── results_analyzer.py     # Анализ и экспорт результатов
-├── requirements.txt        # Зависимости
-└── README.md              # Документация
-```
 
-## Использование
+## Architecture
 
-1. Запустите программу
-2. Выберите нужный модуль (Работа №1, №2 или №3)
-3. Следуйте инструкциям на экране
-4. После завершения теста результаты автоматически сохраняются
-5. Просмотрите результаты через "Просмотр результатов"
-6. Экспортируйте данные в Excel для построения графиков
+The application uses a single-window navigator pattern. All screens (Main Menu, Reaction Test, Fitts' Law, Hick's Law, Results) are rendered inside one Tk root window. Switching between screens destroys the previous frame and builds the next one.
 
-## Формулы
+### Visual Design
 
-### Простая реакция
-- T₀ = a + b × I
-- где I - количество обработанной информации
+- Dark theme with cyan/purple/orange accent colors
+- Animated particle backgrounds on the main menu
+- Gradient fills and glow effects on titles
+- Smooth progress bars with percentage display
+- Hover effects on all interactive elements
+- Consistent card-based layout across all screens
 
-### Закон Фитса
-- t = a + b × log₂(S/D + 1)
-- где S - дистанция, D - размер объекта
+## Result Files
 
-### Закон Хика
-- t = a + b × log₂(n + 1)
-- где n - число альтернатив
+Test results are saved as newline-delimited JSON:
 
-## Константы (по умолчанию)
-- a = 50 мс (базовое время)
-- b = 150 мс (коэффициент сложности)
+- `results_reaction.json` -- Reaction test results
+- `results_fitts.json` -- Fitts' law results
+- `results_hick.json` -- Hick's law results
 
-## Требования
-- Python 3.7+
-- tkinter (встроен в Python)
-- openpyxl (для экспорта в Excel)
-- matplotlib (опционально, для графиков)
-- numpy (опционально, для анализа)
+## Legacy Files
 
-## Автор
-Улучшенная версия ПП Тренажера
+The original multi-file version is preserved for reference:
+
+- `main.py` / `main_enhanced.py` -- Original entry points
+- `module_reaction.py` / `module_reaction_enhanced.py` -- Original reaction modules
+- `module_fitts.py` -- Original Fitts module
+- `module_hick.py` -- Original Hick module
+- `results_analyzer.py` -- Original results viewer
+- `visual_effects.py` -- Original visual effects utilities
